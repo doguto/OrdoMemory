@@ -17,12 +17,9 @@ jobs:
             8.0.x
             10.0.x
 
-      - run: dotnet build src/OrdoMemory/OrdoMemory.csproj -c Release
-
-      # Unity パッケージは src/OrdoMemory のコピーなので、ビルドで差分が出たらコピー忘れ
-      - name: Check Unity package is in sync
-        run: |
-          git add -N src/OrdoMemory.Unity
-          git diff --exit-code -- 'src/OrdoMemory.Unity/Packages/com.doguto.ordomemory/Runtime/*.cs'
-
       - run: dotnet test tests/OrdoMemory.Tests/OrdoMemory.Tests.csproj -c Release
+
+      - run: dotnet pack src/OrdoMemory/OrdoMemory.csproj -c Release
+
+      - name: Check nupkg contains the generator
+        run: unzip -l artifacts/package/release/OrdoMemory.*.nupkg | grep -q 'analyzers/dotnet/cs/OrdoMemory.Generator.dll'

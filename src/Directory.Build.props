@@ -1,0 +1,9 @@
+<Project>
+
+  <!-- src/OrdoMemory はそのまま UPM パッケージになるため、bin/obj をパッケージ外へ出す -->
+  <PropertyGroup>
+    <UseArtifactsOutput>true</UseArtifactsOutput>
+    <ArtifactsPath>$(MSBuildThisFileDirectory)..\artifacts</ArtifactsPath>
+  </PropertyGroup>
+
+</Project>
