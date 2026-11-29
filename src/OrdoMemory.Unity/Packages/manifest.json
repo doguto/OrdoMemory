@@ -1,6 +1,0 @@
-{
-  "dependencies": {
-    "com.doguto.ordomemory": "file:../../OrdoMemory",
-    "com.unity.test-framework": "1.1.33"
-  }
-}

@@ -17,6 +17,9 @@ jobs:
             8.0.x
             10.0.x
 
+      - name: Check Unity .meta files
+        run: sh tools/unity-meta.sh --check
+
       - run: dotnet test tests/OrdoMemory.Tests/OrdoMemory.Tests.csproj -c Release
 
       - run: dotnet pack src/OrdoMemory/OrdoMemory.csproj -c Release
