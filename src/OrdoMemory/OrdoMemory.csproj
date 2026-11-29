@@ -9,7 +9,6 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <!-- UPM の package.json をバージョンの正とする -->
     <Version>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)package.json')), '(?&lt;="version"\s*:\s*")[^"]+').Value)</Version>
     <PackageId>OrdoMemory</PackageId>
     <Authors>doguto</Authors>
@@ -22,7 +21,6 @@
   <ItemGroup>
     <None Remove="**\*.meta" />
     <ProjectReference Include="..\OrdoMemory.Generator\OrdoMemory.Generator.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
-    <!-- UPM と同じ DLL を同梱する。Release ビルドで Generator 側がこのファイルを更新する -->
     <None Update="OrdoMemory.Generator.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
   </ItemGroup>
 

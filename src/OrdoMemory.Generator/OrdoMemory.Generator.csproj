@@ -16,7 +16,6 @@
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="3.8.0" PrivateAssets="all" />
   </ItemGroup>
 
-  <!-- Unity は RoslynAnalyzer ラベル付きのビルド済み DLL しか読めないため、Release ビルドの成果物を src/OrdoMemory (UPM パッケージ) に置く -->
   <Target Name="CopyToUnity" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(UnityPackageDir)" SkipUnchangedFiles="true" />
   </Target>
