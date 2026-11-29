@@ -1,0 +1,21 @@
+{
+  "name": "com.doguto.ordomemory",
+  "displayName": "OrdoMemory",
+  "version": "0.1.0",
+  "unity": "2022.3",
+  "description": "Source-generated, typed in-memory tables with primary and secondary indexes.",
+  "license": "MIT",
+  "author": {
+    "name": "doguto",
+    "url": "https://github.com/doguto"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/doguto/OrdoMemory.git"
+  },
+  "keywords": [
+    "database",
+    "in-memory",
+    "source-generator"
+  ]
+}

@@ -8,4 +8,20 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <Version>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)package.json')), '(?&lt;="version"\s*:\s*")[^"]+').Value)</Version>
+    <PackageId>OrdoMemory</PackageId>
+    <Authors>doguto</Authors>
+    <Description>Source-generated, typed in-memory tables with primary and secondary indexes.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/doguto/OrdoMemory</RepositoryUrl>
+    <PackageTags>database;in-memory;source-generator;unity</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="**\*.meta" />
+    <ProjectReference Include="..\OrdoMemory.Generator\OrdoMemory.Generator.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
+    <None Update="OrdoMemory.Generator.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+  </ItemGroup>
+
 </Project>
