@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - run: dotnet build src/OrdoMemory/OrdoMemory.csproj -c Release
+
+      # Unity パッケージは src/OrdoMemory のコピーなので、ビルドで差分が出たらコピー忘れ
+      - name: Check Unity package is in sync
+        run: |
+          git add -N src/OrdoMemory.Unity
+          git diff --exit-code -- 'src/OrdoMemory.Unity/Packages/com.doguto.ordomemory/Runtime/*.cs'
+
+      - run: dotnet test tests/OrdoMemory.Tests/OrdoMemory.Tests.csproj -c Release

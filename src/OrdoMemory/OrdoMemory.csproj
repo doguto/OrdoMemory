@@ -6,6 +6,16 @@
     <Nullable>disable</Nullable>
     <RootNamespace>OrdoMemory</RootNamespace>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <UnityRuntimeDir>$(MSBuildThisFileDirectory)..\OrdoMemory.Unity\Packages\com.doguto.ordomemory\Runtime\</UnityRuntimeDir>
   </PropertyGroup>
+
+  <Target Name="CopyToUnity" AfterTargets="Build">
+    <ItemGroup>
+      <UnitySource Include="$(MSBuildThisFileDirectory)**\*.cs" Exclude="$(MSBuildThisFileDirectory)bin\**;$(MSBuildThisFileDirectory)obj\**" />
+      <StaleUnitySource Include="$(UnityRuntimeDir)**\*.cs" Exclude="@(UnitySource->'$(UnityRuntimeDir)%(RecursiveDir)%(Filename)%(Extension)')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(UnitySource)" DestinationFiles="@(UnitySource->'$(UnityRuntimeDir)%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Delete Files="@(StaleUnitySource);@(StaleUnitySource->'%(FullPath).meta')" />
+  </Target>
 
 </Project>
