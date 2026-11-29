@@ -9,6 +9,7 @@
     <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <NoWarn>$(NoWarn);RS2008</NoWarn>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
     <UnityPackageDir>$(MSBuildThisFileDirectory)..\OrdoMemory\</UnityPackageDir>
   </PropertyGroup>
 
